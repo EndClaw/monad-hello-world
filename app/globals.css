@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --color-magenta: '#FF00FF';
+  --color-cyan: '#00FFFF';
+  --color-purple: '#9932CC';
+  --color-dark: '#0A0A1A';
+  --color-darker: '#050510';
+  --color-gray: '#1A1A2E';
+  --color-light: '#E8E8F0';
+  --color-success: '#00FF94';
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+}
+
+@theme inline {
+  --color-background: var(--color-dark);
+  --color-foreground: var(--color-light);
+  --color-accent: var(--color-magenta);
+  --font-display: var(--font-display);
+  --font-code: var(--font-code);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-dark);
+  color: var(--color-light);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grid Background Pattern */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(255, 0, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 50px 50px, 50px 50px; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 5rem);
+  text-shadow: 0 0 40px var(--color-magenta), 0 0 80px var(--color-cyan);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-darker);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-purple);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-magenta);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-cyan);
+  color: var(--color-dark);
+}
+
+code {
+  font-family: var(--font-code);
+  background: var(--color-gray);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+pre {
+  font-family: var(--font-code);
+  background: var(--color-gray);
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+}
